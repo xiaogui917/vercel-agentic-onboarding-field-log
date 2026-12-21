@@ -1597,7 +1597,7 @@
               </div>
               <div class="log-row">
                 <span class="log-key"><span class="dot rose"></span>claim flow</span>
-                <span class="log-val c-rose">blocked (3 paths)</span>
+                <span class="log-val c-rose">first blocked (3 paths), then claimed</span>
               </div>
             </div>
             <div class="terminal-foot">
@@ -1624,9 +1624,9 @@
             <div class="kpi-sub">PATH shim &amp; cold-cache <span class="mono" style="font-size:0.75rem">npx</span> install</div>
           </div>
           <div class="kpi-card" style="--accent: var(--amber)">
-            <div class="kpi-value c-amber">Live &middot; 60m</div>
-            <div class="kpi-label">Temp Deploy Result</div>
-            <div class="kpi-sub">5s in cloud box; claimed via GitHub OAuth</div>
+            <div class="kpi-value c-amber">Claimed</div>
+            <div class="kpi-label">Deploy Result</div>
+            <div class="kpi-sub">first 5s deploy expired; redeploy claimed via GitHub OAuth</div>
           </div>
         </div>
       </div>
@@ -1687,7 +1687,7 @@
           <span class="callout-icon">RULE</span>
           <div>
             <strong>Evidence-only log:</strong> No events, timestamps, runtimes, disk sizes, or quotes have been invented.
-            Details not recorded or not reached in <span class="inline-code">evidence.md</span> (such as total wall-clock duration, bandwidth, disk/token usage, and post-claim URL behavior since claiming was blocked) are marked <strong>Not measured</strong> or <strong>Unverified</strong>.
+            Details not recorded or not reached in <span class="inline-code">evidence.md</span> (such as total wall-clock duration, bandwidth, disk/token usage) are marked <strong>Not measured</strong> or <strong>Unverified</strong>.
           </div>
         </div>
       </div>
@@ -1871,7 +1871,7 @@
             <ul class="tl-sublist">
               <li><strong>Local via proxy tunnel (CLI 69.6.1):</strong> rejected with no explanation.</li>
               <li><strong>Local direct (no proxy):</strong> hung <span class="inline-code">&gt;240s</span>.</li>
-              <li><strong>Isolated cloud box (Node v24):</strong> same command succeeded in <span class="inline-code">5s</span>, anonymous, production URL <a href="https://instant-delta-f0ta6ae.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://instant-delta-f0ta6ae.tmp.now</a>, expires in <strong>60 minutes</strong>, claim link issued (not shared).</li>
+              <li><strong>Isolated cloud box (Node v24):</strong> same command succeeded in <span class="inline-code">5s</span>, anonymous, first production URL (later expired unclaimed) <a href="https://instant-delta-f0ta6ae.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://instant-delta-f0ta6ae.tmp.now</a>, expires in <strong>60 minutes</strong>, claim link issued (not shared).</li>
             </ul>
             <div class="tl-quote">
               &ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;
@@ -1903,7 +1903,7 @@
               <li><strong>Email signup:</strong> rejected for three different addresses with <span class="inline-code">&ldquo;different-method&rdquo;</span> account-recovery prompt, and login code never arrived.</li>
             </ul>
             <p style="margin-top:8px;">
-              Claiming a 60-minute deployment is the hardest step for an agent. Because claiming was blocked, whether a claimed project keeps its URL remains <strong>unverified</strong>.
+              Claiming a 60-minute deployment is the hardest step for an agent. The first deployment expired unclaimed; a redeploy was later claimed via GitHub OAuth and kept the same URL (see DEPLOY-RESULT).
             </p>
           </article>
         </div>
@@ -1948,7 +1948,7 @@
               </li>
               <li>
                 <strong>Fast anonymous deploy (isolated cloud box)</strong>
-                In an isolated cloud box (<span class="inline-code">Node v24</span>), <span class="inline-code">vercel deploy --temporary</span> succeeded anonymously in <span class="inline-code">5s</span>, returning live URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span> (60-minute expiry) and a claim link (not shared).
+                In an isolated cloud box (<span class="inline-code">Node v24</span>), <span class="inline-code">vercel deploy --temporary</span> succeeded anonymously in <span class="inline-code">5s</span>, returning first URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span> (60-minute expiry, later expired unclaimed) and a claim link (not shared).
               </li>
             </ul>
           </article>
@@ -1969,7 +1969,7 @@
               </li>
               <li>
                 <strong>Unexplained rejections &amp; post-claim gap</strong>
-                Accountless deploy is environment/IP-dependent with no explanation given when rejected locally. Temporary expiry is now observed (<span class="inline-code">60 minutes</span>), while whether a claimed project keeps its URL remains unverified because claiming was blocked.
+                Accountless deploy is environment/IP-dependent with no explanation given when rejected locally. Temporary expiry is now observed (<span class="inline-code">60 minutes</span>), and a claimed project was verified to keep its URL after Transfer.
               </li>
             </ul>
           </article>
@@ -1998,7 +1998,7 @@
               <li>
                 <strong>Step 9: Claim flow blocked across 3 auth paths</strong>
                 GitHub OAuth required password login (no existing session in box); Google OAuth hit a passkey challenge with no working fallback expansion; email signup rejected three different addresses with <span class="inline-code">&ldquo;different-method&rdquo;</span> account-recovery prompt, and login code never arrived.
-                <span class="workaround-tag">Status: Unresolved &mdash; claiming a 60-minute deployment is the hardest step for an agent; post-claim URL retention unverified.</span>
+                <span class="workaround-tag">Later resolved: redeploy claimed via GitHub OAuth in a signed-in browser; same URL kept.</span>
               </li>
             </ul>
           </article>
@@ -2080,7 +2080,7 @@
                 <td class="item-cell">Cloud box <span class="inline-code">vercel deploy --temporary</span></td>
                 <td><span class="badge emerald">Time</span></td>
                 <td class="val-cell c-emerald">5s</td>
-                <td>Isolated cloud box (<span class="inline-code">Node v24</span>); anonymous success, live URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span>, claim link issued (not shared).</td>
+                <td>Isolated cloud box (<span class="inline-code">Node v24</span>); anonymous success, first URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span> (expired unclaimed), claim link issued (not shared).</td>
               </tr>
               <tr>
                 <td class="item-cell">Total end-to-end onboarding time</td>
@@ -2115,7 +2115,7 @@
               <tr>
                 <td class="item-cell">Claim / account auth attempts</td>
                 <td><span class="badge rose">Auth</span></td>
-                <td class="val-cell c-rose">Blocked (3 paths)</td>
+                <td class="val-cell c-rose">First blocked (3 paths), then claimed</td>
                 <td>GitHub password login, Google passkey challenge (no working fallback expansion), email signup rejected x3 (&ldquo;different-method&rdquo; recovery; login code never arrived).</td>
               </tr>
             </tbody>
@@ -2197,7 +2197,7 @@
                 <span class="score-num c-amber">2 / 5</span>
               </div>
               <div class="score-track"><div class="score-fill" data-width="40%" style="--fill-color: var(--amber); --target-w: 40%;"></div></div>
-              <p class="score-note">Mixed result: local CLI 69.6.1 via proxy was rejected (&ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;) and direct hung <span class="inline-code">&gt;240s</span>, while an isolated cloud box (<span class="inline-code">Node v24</span>) deployed anonymously in <span class="inline-code">5s</span> (60-minute expiry). Claiming was blocked across GitHub (password), Google (passkey, no working fallback expansion), and email signup x3 (&ldquo;different-method&rdquo; recovery; login code never arrived). Post-claim URL retention remains unverified.</p>
+              <p class="score-note">Mixed result: local CLI 69.6.1 via proxy was rejected (&ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;) and direct hung <span class="inline-code">&gt;240s</span>, while an isolated cloud box (<span class="inline-code">Node v24</span>) deployed anonymously in <span class="inline-code">5s</span> (60-minute expiry). Claiming was blocked across GitHub (password), Google (passkey, no working fallback expansion), and email signup x3 (&ldquo;different-method&rdquo; recovery; login code never arrived). First claim blocked; redeploy claimed via GitHub OAuth, URL kept.</p>
             </div>
           </div>
 
@@ -2223,7 +2223,7 @@
               </div>
               <div class="summary-stat-row">
                 <span>Post-claim URL kept</span>
-                <strong class="c-amber">Unverified</strong>
+                <strong class="c-emerald">Yes, verified</strong>
               </div>
             </div>
 
@@ -2412,7 +2412,7 @@
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--amber);">Temporary Expiry</div>
-              <div class="slot-val"><strong style="color:var(--amber);">60 minutes</strong> before claim; first deployment expired unclaimed, redeploy claimed in time and now permanent on Hobby.</div>
+              <div class="slot-val"><strong style="color:var(--amber);">60 minutes</strong> before claim; first deployment expired unclaimed, redeploy claimed in time; URL kept serving after Transfer on Hobby.</div>
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--rose);">Claim Flow Friction</div>
