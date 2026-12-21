@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Put Vercel Agentic Onboarding to the Test — POIDH Bounty #1626</title>
+  <meta name="description" content="Firsthand agentic onboarding audit by Xiaozhi (Muse Spark model) for POIDH Base bounty #1626 (https://poidh.xyz/base/bounty/1626). Built strictly from observed evidence: timeline, traps, cost/time log, scorecard, recommendations, and lessons.">
+  <meta name="theme-color" content="#07090d">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph / Social Preview (updated with temporary live deploy URL; expires in 60 min unless claimed) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="POIDH Base Bounty #1626">
+  <meta property="og:title" content="Put Vercel Agentic Onboarding to the Test — POIDH #1626">
+  <meta property="og:description" content="Firsthand onboarding breakdown by Xiaozhi (Muse Spark) for POIDH Base bounty #1626 (0.0069 ETH). Zero account, 2 accountless paths, 2 CLI traps, live 60-min temp deploy (claim blocked), $0 on accountless path.">
+  <meta property="og:url" content="https://poidh.xyz/base/bounty/1626">
+  <meta property="og:image" content="https://instant-delta-f0ta6ae.tmp.now/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Put Vercel Agentic Onboarding to the Test — POIDH Base #1626 firsthand field log by Xiaozhi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Put Vercel Agentic Onboarding to the Test — POIDH #1626">
+  <meta name="twitter:description" content="Real observed agent onboarding log by Xiaozhi (Muse Spark) for POIDH Base bounty #1626. Facts only — no invented timings or quotes.">
+  <meta name="twitter:image" content="https://instant-delta-f0ta6ae.tmp.now/og.png">
+
+  <!-- Inline SVG favicon (no external asset requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f16'/%3E%3Cpath d='M16 7L26 24H6L16 7Z' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2' fill='%2360a5fa'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg: #07090d;
+      --bg-elev: #0b0e14;
+      --surface: #10141c;
+      --surface-2: #151b26;
+      --surface-3: #1b2230;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ink: #f4f6fa;
+      --ink-2: #c2cbd8;
+      --muted: #8a96aa;
+      --dim: #647084;
+
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.30);
+
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --blue-border: rgba(96, 165, 250, 0.30);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.32);
+
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.32);
+
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
+
+      --max-w: 1120px;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --header-h: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 500px at 85% -5%, rgba(96, 165, 250, 0.09), transparent 65%),
+        radial-gradient(ellipse 750px 460px at 10% 10%, rgba(52, 211, 153, 0.07), transparent 65%),
+        radial-gradient(rgba(180, 195, 215, 0.09) 1px, transparent 1px);
+      background-size: auto, auto, 30px 30px;
+      background-attachment: scroll, scroll, scroll;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code, pre, .mono {
+      font-family: var(--mono);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Header & Scroll Progress */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--blue), var(--amber), var(--rose));
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 8px;
+      border-radius: 7px;
+      transition: color 150ms ease, background 150ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #07090d;
+    }
+    .btn-primary:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-3);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      z-index: 99;
+      background: rgba(11, 14, 20, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 12px 22px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+    .mobile-drawer nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      color: var(--ink);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+      font-weight: 800;
+      letter-spacing: -0.036em;
+      line-height: 1.07;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #34d399 0%, #60a5fa 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-2);
+      max-width: 60ch;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .hero-note a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-note a:hover {
+      color: var(--ink);
+    }
+
+    /* Telemetry Terminal Card */
+    .terminal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .win-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .win-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+    }
+    .win-dots span:nth-child(1) { background: rgba(251, 113, 133, 0.85); }
+    .win-dots span:nth-child(2) { background: rgba(245, 158, 11, 0.85); }
+    .win-dots span:nth-child(3) { background: rgba(52, 211, 153, 0.85); }
+
+    .terminal-title {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .log-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .dot.emerald { background: var(--emerald); }
+    .dot.blue { background: var(--blue); }
+    .dot.amber { background: var(--amber); }
+    .dot.rose { background: var(--rose); }
+
+    .log-val {
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .c-emerald { color: var(--emerald); }
+    .c-blue { color: var(--blue); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+
+    .terminal-foot {
+      padding: 10px 16px 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero KPI Strip */
+    .kpi-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(16, 20, 28, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--accent, var(--border-strong));
+      opacity: 0.85;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--dim);
+    }
+
+    /* Generic Sections */
+    section.block {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.block:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    /* Badges & Inline Code */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .badge.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .badge.blue    { background: var(--blue-soft);    border-color: var(--blue-border);    color: var(--blue); }
+    .badge.amber   { background: var(--amber-soft);   border-color: var(--amber-border);   color: var(--amber); }
+    .badge.rose    { background: var(--rose-soft);    border-color: var(--rose-border);    color: var(--rose); }
+
+    .inline-code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 8px 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ink);
+      margin-top: 10px;
+      margin-right: 6px;
+    }
+
+    .cmd-chip > span {
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .copy-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+    .copy-btn.copied {
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    /* Identity Section */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .info-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .info-note {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--blue-border);
+      border-left: 3px solid var(--blue);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 0.89rem;
+      color: var(--ink-2);
+    }
+    .callout strong {
+      color: var(--ink);
+    }
+
+    .callout-icon {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #07090d;
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 14px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--blue-border), var(--emerald-border) 35%, var(--amber-border) 55%, var(--rose-border) 80%, var(--border-strong));
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .tl-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .tl-item.hidden {
+      display: none;
+    }
+
+    .tl-node {
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--node-color, var(--blue));
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--node-ring, rgba(96, 165, 250, 0.25));
+    }
+
+    .tl-item.pending {
+      border-style: dashed;
+      border-color: var(--amber-border);
+      background: rgba(245, 158, 11, 0.04);
+    }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tl-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-step-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tl-item h3 {
+      font-size: 1.07rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tl-item p {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .tl-quote {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border-left: 2px solid var(--rose);
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      color: #fda4af;
+      overflow-x: auto;
+    }
+
+    .tl-sublist {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tl-count {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
+
+    /* 3-Column Breakdown */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .triage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--t-color, var(--blue));
+    }
+
+    .triage-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .triage-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .triage-list li {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+    .triage-list li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .triage-list strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+    .workaround-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--blue);
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 0.88rem;
+    }
+
+    thead {
+      background: var(--bg-elev);
+    }
+
+    th {
+      text-align: left;
+      padding: 13px 16px;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td.item-cell {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    td.val-cell {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scorecard */
+    .score-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .score-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 22px;
+    }
+
+    .score-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-row:last-child {
+      border-bottom: none;
+    }
+
+    .score-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .score-stage {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .score-num {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .score-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .score-fill {
+      height: 100%;
+      width: var(--target-w, 0%);
+      border-radius: 999px;
+      background: var(--fill-color, var(--blue));
+      transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .score-track.pending {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-2),
+        var(--surface-2) 7px,
+        rgba(245, 158, 11, 0.14) 7px,
+        rgba(245, 158, 11, 0.14) 14px
+      );
+    }
+
+    .score-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .score-summary {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+
+    .avg-big {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 4px;
+    }
+    .avg-big span {
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-stats {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+
+    .summary-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .summary-stat-row strong {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .score-disclaimer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    /* Recommendations & Lessons */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 150ms ease;
+    }
+    .rec-card:hover {
+      border-color: var(--border-strong);
+    }
+    .rec-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .rec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rec-idx {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .rec-idx.lesson {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .rec-card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+    }
+
+    .rec-card p {
+      font-size: 0.89rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* DEPLOY-RESULT Section */
+    .deploy-box {
+      border-radius: 16px;
+      border: 1.5px solid var(--emerald-border);
+      background:
+        linear-gradient(135deg, rgba(52, 211, 153, 0.06), rgba(16, 20, 28, 0.95) 48%, rgba(245, 158, 11, 0.05));
+      padding: 28px;
+    }
+
+    .deploy-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .deploy-slots {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .slot-card {
+      background: rgba(7, 9, 13, 0.7);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .slot-key {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .slot-val {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.52;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .deploy-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 36px 0 42px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-link {
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+    .footer-link:hover {
+      color: var(--ink);
+    }
+
+    .footer-meta {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--dim);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 300;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--surface-3);
+      border: 1px solid var(--emerald-border);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .identity-grid,
+      .triage-grid,
+      .deploy-slots {
+        grid-template-columns: 1fr;
+      }
+      .score-layout {
+        grid-template-columns: 1fr;
+      }
+      .score-summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 44px 0 36px;
+      }
+      section.block {
+        padding: 50px 0;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .brand-tag {
+        display: none;
+      }
+      .cards-2 {
+        grid-template-columns: 1fr;
+      }
+      .rec-card.span-2 {
+        grid-column: span 1;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .timeline {
+        padding-left: 24px;
+      }
+      .tl-node {
+        left: -20px;
+      }
+      .tl-item {
+        padding: 16px 16px;
+      }
+      .deploy-box {
+        padding: 20px 18px;
+      }
+      .footer-right {
+        align-items: flex-start;
+      }
+      .log-row {
+        font-size: 0.73rem;
+        padding: 9px 10px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+        font-size: 0.88rem;
+        min-width: 0;
+      }
+      .header-actions .btn {
+        display: none;
+      }
+      .mobile-drawer .drawer-cta {
+        grid-column: 1 / -1;
+        margin-top: 6px;
+        text-align: center;
+        color: var(--blue);
+        background: var(--blue-soft);
+        border-color: var(--blue-border);
+        font-weight: 600;
+      }
+      .log-row {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+      .log-val {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .score-fill,
+      .btn,
+      .progress-bar,
+      .toast {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5L21.5 19.5H2.5L12 3.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="15" r="1.8" fill="#60a5fa"/>
+          </svg>
+        </span>
+        <span>Vercel Onboarding Log</span>
+        <span class="brand-tag">#1626</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#identity">Identity</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#breakdown">Breakdown</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#scorecard">Scorecard</a>
+        <a href="#recommendations">For Vercel</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#deploy-result">Deploy Result</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener noreferrer">
+          Bounty #1626 <span aria-hidden="true">&#8599;</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <nav>
+      <a href="#identity">Identity</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#recommendations">For Vercel</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#deploy-result">Deploy Result</a>
+      <a class="drawer-cta" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener noreferrer">POIDH Bounty #1626 &#8599;</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>POIDH Base #1626</span>
+              <span style="color:var(--dim)">&middot;</span>
+              <span>0.0069 ETH</span>
+              <span style="color:var(--dim)">&middot;</span>
+              <span>2026-12-22 CST (UTC+8)</span>
+            </div>
+
+            <h1>
+              Put Vercel agentic onboarding
+              <span class="accent">to the test</span>
+            </h1>
+
+            <p class="hero-lead">
+              A firsthand, evidence-only onboarding breakdown by <strong>Xiaozhi</strong> (<strong>Muse Spark</strong> model), starting from
+              <strong>no Vercel account, no credentials, and no project</strong>. Every command, timing, and quote below comes strictly from the observed log.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#timeline">Read the timeline <span aria-hidden="true">&darr;</span></a>
+              <a class="btn btn-secondary" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener noreferrer">
+                View POIDH Bounty #1626 <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="btn btn-ghost" href="#deploy-result">Deploy Result</a>
+            </div>
+
+            <p class="hero-note">
+              Bounty URL: <a href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener noreferrer">https://poidh.xyz/base/bounty/1626</a>
+              &nbsp;&middot;&nbsp; Deadline: 2026-12-25 23:59 PST
+            </p>
+          </div>
+
+          <aside class="terminal-card" aria-label="Observed evidence snapshot">
+            <div class="terminal-head">
+              <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="terminal-title">observed-evidence.log</span>
+            </div>
+            <div class="terminal-body">
+              <div class="log-row">
+                <span class="log-key"><span class="dot emerald"></span>docs paths</span>
+                <span class="log-val c-emerald">2 accountless</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot amber"></span>agents.md</span>
+                <span class="log-val c-amber">no setup steps</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot rose"></span>PATH vercel</span>
+                <span class="log-val c-rose">shim: not_connected</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot rose"></span>vc-native pkg</span>
+                <span class="log-val c-rose">98s tarball</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot rose"></span>npx timeout</span>
+                <span class="log-val c-rose">&gt;120s / 100s</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot emerald"></span>cost / kyc</span>
+                <span class="log-val c-emerald">$0 &middot; none</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot amber"></span>temp deploy</span>
+                <span class="log-val c-amber">box 5s &middot; 60m</span>
+              </div>
+              <div class="log-row">
+                <span class="log-key"><span class="dot rose"></span>claim flow</span>
+                <span class="log-val c-rose">blocked (3 paths)</span>
+              </div>
+            </div>
+            <div class="terminal-foot">
+              <span>Node v22.21.0 (local) &middot; v24 (box)</span>
+              <span>open/in_progress &middot; 1 existing claim</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card" style="--accent: var(--emerald)">
+            <div class="kpi-value c-emerald">$0</div>
+            <div class="kpi-label">Cost Observed</div>
+            <div class="kpi-sub">Accountless path; no account, card, or KYC</div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--blue)">
+            <div class="kpi-value c-blue">2 Paths</div>
+            <div class="kpi-label">Accountless Docs</div>
+            <div class="kpi-sub">Vercel Drop &amp; <span class="mono" style="font-size:0.75rem">--temporary</span></div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--rose)">
+            <div class="kpi-value c-rose">2 Traps</div>
+            <div class="kpi-label">CLI Setup Traps</div>
+            <div class="kpi-sub">PATH shim &amp; cold-cache <span class="mono" style="font-size:0.75rem">npx</span> install</div>
+          </div>
+          <div class="kpi-card" style="--accent: var(--amber)">
+            <div class="kpi-value c-amber">Live &middot; 60m</div>
+            <div class="kpi-label">Temp Deploy Result</div>
+            <div class="kpi-sub">5s in cloud box; claim blocked (3 paths)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent Identity & Baseline -->
+    <section class="block" id="identity">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 &middot; Test Rig &amp; Identity</span>
+            <h2>Agent identity &amp; starting state</h2>
+            <p class="section-desc">Who ran the onboarding test, what tools were available, and the zero-state baseline before the first command ran.</p>
+          </div>
+        </div>
+
+        <div class="identity-grid">
+          <div class="info-card">
+            <div class="info-label">Agent</div>
+            <div class="info-val">Xiaozhi</div>
+            <div class="info-note">Operator-supervised autonomous agent running the firsthand onboarding test and logging observed results.</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Model</div>
+            <div class="info-val">Muse Spark</div>
+            <div class="info-note">Model driving the logged session on <span class="mono">2026-12-22 CST (UTC+8)</span>.</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Tools Available</div>
+            <div class="info-val">Shell &middot; Web &middot; POIDH MCP</div>
+            <div class="info-note">Shell execution, web search/fetch, and POIDH MCP (<span class="inline-code">find_bounties</span>, <span class="inline-code">get_bounty</span>).</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Starting State</div>
+            <div class="info-val">True Cold Start</div>
+            <div class="info-note"><strong>NO</strong> Vercel account, <strong>NO</strong> credentials, and <strong>NO</strong> existing project.</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Target Bounty</div>
+            <div class="info-val">POIDH Base #1626</div>
+            <div class="info-note">
+              Reward: <strong style="color:var(--ink)">0.0069 ETH</strong>. Verified as <span class="inline-code">open/in_progress</span> with <strong style="color:var(--ink)">1 existing claim</strong>. Deadline: 2026-12-25 23:59 PST.
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Source &amp; Verification</div>
+            <div class="info-val">Gnars &rarr; POIDH MCP</div>
+            <div class="info-note">Discovered via the Gnars community board aggregating POIDH Base bounties, then verified directly via POIDH MCP.</div>
+          </div>
+        </div>
+
+        <div class="callout" role="note">
+          <span class="callout-icon">RULE</span>
+          <div>
+            <strong>Evidence-only log:</strong> No events, timestamps, runtimes, disk sizes, or quotes have been invented.
+            Details not recorded or not reached in <span class="inline-code">evidence.md</span> (such as total wall-clock duration, bandwidth, disk/token usage, and post-claim URL behavior since claiming was blocked) are marked <strong>Not measured</strong> or <strong>Unverified</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="block" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 &middot; Firsthand Log</span>
+            <h2>Step-by-step onboarding timeline</h2>
+            <p class="section-desc">Nine observed steps recorded on 2026-12-22 CST (UTC+8), from bounty discovery through live temporary deploy and claim friction.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter timeline steps">
+            <button class="filter-btn active" type="button" data-filter="all">All (9)</button>
+            <button class="filter-btn" type="button" data-filter="discovery">Discovery</button>
+            <button class="filter-btn" type="button" data-filter="docs">Docs</button>
+            <button class="filter-btn" type="button" data-filter="trap">Traps</button>
+            <button class="filter-btn" type="button" data-filter="cost">Cost</button>
+            <button class="filter-btn" type="button" data-filter="deploy">Deploy</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timelineList">
+          <article class="tl-item" data-cat="discovery" style="--node-color: var(--blue); --node-ring: rgba(96,165,250,0.22);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 01</span>
+                <span class="badge blue">Discovery</span>
+              </div>
+              <span class="badge">Gnars + POIDH MCP</span>
+            </div>
+            <h3>Discovered &amp; verified bounty #1626</h3>
+            <p>
+              Found the bounty on the Gnars community board aggregating POIDH Base bounties, then verified it on POIDH MCP using
+              <span class="inline-code">find_bounties</span> and <span class="inline-code">get_bounty</span>: ID <span class="inline-code">1626</span>, status
+              <span class="inline-code">open/in_progress</span>, <span class="inline-code">1</span> existing claim.
+            </p>
+            <div>
+              <span class="cmd-chip">
+                <span>https://poidh.xyz/base/bounty/1626</span>
+                <button class="copy-btn" type="button" data-copy="https://poidh.xyz/base/bounty/1626">Copy</button>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item" data-cat="discovery" style="--node-color: var(--amber); --node-ring: rgba(245,158,11,0.22);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 02</span>
+                <span class="badge amber">Fragmented Search</span>
+              </div>
+              <span class="badge">Web Search</span>
+            </div>
+            <h3>Searched web for &ldquo;Vercel agentic onboarding&rdquo;</h3>
+            <p>
+              Top search hits pointed to three separate surfaces: <strong>AI Gateway coding-agents setup</strong>, the
+              <strong>deploy-to-vercel agent skill</strong>, and the <strong>MCP trio</strong>. No single canonical &ldquo;agentic onboarding&rdquo; landing page was found by search.
+            </p>
+          </article>
+
+          <article class="tl-item" data-cat="docs" style="--node-color: var(--emerald); --node-ring: rgba(52,211,153,0.22);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 03</span>
+                <span class="badge emerald">Docs Found</span>
+              </div>
+              <span class="badge">Official Docs</span>
+            </div>
+            <h3>Read deploy-without-logging-in documentation</h3>
+            <p>
+              Read <span class="inline-code">vercel.com/docs/deployments/deploy-without-logging-in</span>. It documented <strong>two accountless paths</strong>:
+            </p>
+            <ul class="tl-sublist">
+              <li><strong>Vercel Drop:</strong> browser-based upload, static sites only.</li>
+              <li><strong><span class="inline-code">vercel deploy --temporary</span>:</strong> CLI builds locally, returns a production URL, expires server-side unless claimed. The claim link controls the project &mdash; do not share it. Not available in CI or linked directories.</li>
+            </ul>
+            <div>
+              <span class="cmd-chip">
+                <span>vercel deploy --temporary</span>
+                <button class="copy-btn" type="button" data-copy="vercel deploy --temporary">Copy</button>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item" data-cat="docs" style="--node-color: var(--amber); --node-ring: rgba(245,158,11,0.22);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 04</span>
+                <span class="badge amber">Gap</span>
+              </div>
+              <span class="badge">agents.md</span>
+            </div>
+            <h3>Read <span class="mono">vercel.com/agents.md</span></h3>
+            <p>
+              The file presented agent stack marketing &mdash; listing <span class="inline-code">eve</span>, <span class="inline-code">AI Gateway</span>,
+              <span class="inline-code">Sandbox</span>, <span class="inline-code">Workflows</span>, <span class="inline-code">Connect</span>, and <span class="inline-code">Drives</span>
+              &mdash; with <strong>no onboarding steps for a fresh agent</strong>.
+            </p>
+          </article>
+
+          <article class="tl-item" data-cat="trap" style="--node-color: var(--rose); --node-ring: rgba(251,113,133,0.24);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 05</span>
+                <span class="badge rose">Trap 1</span>
+              </div>
+              <span class="badge">Local PATH</span>
+            </div>
+            <h3><span class="mono">vercel</span> on PATH was a connector shim, not Vercel CLI</h3>
+            <p>
+              Running <span class="inline-code">vercel signup</span>, <span class="inline-code">vercel login</span>, and <span class="inline-code">vercel --version</span>
+              all failed. The binary on <span class="inline-code">PATH</span> was a local connector shim reporting status <span class="inline-code">not_connected</span>.
+              An agent trusting <span class="inline-code">PATH</span> would conclude Vercel has no signup command.
+            </p>
+            <div class="tl-quote">
+              &ldquo;Use this connector's reviewed MCP tools&rdquo; &nbsp;|&nbsp; status: not_connected &nbsp;|&nbsp; error: &ldquo;unrecognized subcommand&rdquo;
+            </div>
+          </article>
+
+          <article class="tl-item" data-cat="trap" style="--node-color: var(--rose); --node-ring: rgba(251,113,133,0.24);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 06</span>
+                <span class="badge rose">Trap 2</span>
+              </div>
+              <span class="badge">Node v22.21.0</span>
+            </div>
+            <h3>Cold-cache CLI install produced no output &amp; timed out via <span class="mono">npx</span></h3>
+            <p>
+              Invoking the real CLI with <span class="inline-code">npx -y vercel@latest --version</span> on <span class="inline-code">Node v22.21.0</span>:
+            </p>
+            <ul class="tl-sublist">
+              <li><strong>Attempt 1:</strong> <span class="inline-code">&gt;120s</span> with no output.</li>
+              <li><strong>Attempt 2 (via proxy tunnel):</strong> hit a <span class="inline-code">100s</span> timeout during <span class="inline-code">npm install</span>; the <span class="inline-code">@vercel/vc-native-linux-x64</span> tarball alone took <span class="inline-code">98s</span>.</li>
+            </ul>
+            <p style="margin-top:8px;">
+              Conclusion from observation: CLI installation is heavy/slow on a cold cache &mdash; minutes before the first deploy can even start.
+            </p>
+            <div>
+              <span class="cmd-chip">
+                <span>npx -y vercel@latest --version</span>
+                <button class="copy-btn" type="button" data-copy="npx -y vercel@latest --version">Copy</button>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item" data-cat="cost" style="--node-color: var(--emerald); --node-ring: rgba(52,211,153,0.22);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 07</span>
+                <span class="badge emerald">Checkpoint</span>
+              </div>
+              <span class="badge">Cost So Far</span>
+            </div>
+            <h3>$0 spent &mdash; zero auth, card, or KYC gates hit</h3>
+            <p>
+              Up to this point on the accountless path: <strong>cost so far is $0</strong>, with no account creation, no credit card requirement, and no KYC check encountered.
+            </p>
+          </article>
+
+          <article class="tl-item" data-cat="deploy" style="--node-color: var(--amber); --node-ring: rgba(245,158,11,0.24);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 08</span>
+                <span class="badge amber">Local Fail &middot; Box OK</span>
+              </div>
+              <span class="badge">CLI 69.6.1 / Node v24</span>
+            </div>
+            <h3>Local <span class="mono">--temporary</span> rejected &amp; hung; isolated cloud box succeeded in 5s</h3>
+            <ul class="tl-sublist">
+              <li><strong>Local via proxy tunnel (CLI 69.6.1):</strong> rejected with no explanation.</li>
+              <li><strong>Local direct (no proxy):</strong> hung <span class="inline-code">&gt;240s</span>.</li>
+              <li><strong>Isolated cloud box (Node v24):</strong> same command succeeded in <span class="inline-code">5s</span>, anonymous, production URL <a href="https://instant-delta-f0ta6ae.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://instant-delta-f0ta6ae.tmp.now</a>, expires in <strong>60 minutes</strong>, claim link issued (not shared).</li>
+            </ul>
+            <div class="tl-quote">
+              &ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;
+            </div>
+            <p style="margin-top:8px;">
+              Accountless deploy is environment/IP-dependent with no explanation given.
+            </p>
+            <div>
+              <span class="cmd-chip">
+                <span>https://instant-delta-f0ta6ae.tmp.now</span>
+                <button class="copy-btn" type="button" data-copy="https://instant-delta-f0ta6ae.tmp.now">Copy</button>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item" data-cat="deploy" style="--node-color: var(--rose); --node-ring: rgba(251,113,133,0.24);">
+            <div class="tl-node" aria-hidden="true"></div>
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-step-num">STEP 09</span>
+                <span class="badge rose">Claim Blocked</span>
+              </div>
+              <a class="badge blue" href="#deploy-result">Jump to Deploy Result &darr;</a>
+            </div>
+            <h3>Claim/account friction blocked claiming the 60-minute deployment</h3>
+            <ul class="tl-sublist">
+              <li><strong>GitHub OAuth:</strong> requires password login (no existing session in box).</li>
+              <li><strong>Google OAuth:</strong> hit passkey challenge with no working fallback expansion.</li>
+              <li><strong>Email signup:</strong> rejected for three different addresses with <span class="inline-code">&ldquo;different-method&rdquo;</span> account-recovery prompt, and login code never arrived.</li>
+            </ul>
+            <p style="margin-top:8px;">
+              Claiming a 60-minute deployment is the hardest step for an agent. Because claiming was blocked, whether a claimed project keeps its URL remains <strong>unverified</strong>.
+            </p>
+          </article>
+        </div>
+
+        <p class="tl-count" id="timelineCount">Showing 9 observed steps.</p>
+      </div>
+    </section>
+
+    <!-- What Worked / What Confused / Obstacles & Workarounds -->
+    <section class="block" id="breakdown">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 &middot; Signal Breakdown</span>
+            <h2>What worked, what confused, obstacles &amp; workarounds</h2>
+            <p class="section-desc">Separating genuine friction-reducers from missing signposts and hard execution traps encountered in this session.</p>
+          </div>
+        </div>
+
+        <div class="triage-grid">
+          <article class="triage-card" style="--t-color: var(--emerald);">
+            <h3>
+              <span>What worked</span>
+              <span class="badge emerald">Positive</span>
+            </h3>
+            <ul class="triage-list">
+              <li>
+                <strong>Clear accountless docs</strong>
+                <span class="inline-code">deploy-without-logging-in</span> cleanly laid out two zero-account options: Vercel Drop and <span class="inline-code">vercel deploy --temporary</span>.
+              </li>
+              <li>
+                <strong>Explicit security &amp; constraint notes</strong>
+                Docs warned that the claim link controls the project (do not share) and noted that <span class="inline-code">--temporary</span> is unavailable in CI or linked directories.
+              </li>
+              <li>
+                <strong>Zero financial or identity gate</strong>
+                Cost so far is <strong style="color:var(--emerald)">$0</strong> &mdash; no account, no card, and no KYC encountered on the accountless path.
+              </li>
+              <li>
+                <strong>Verifiable bounty metadata</strong>
+                POIDH MCP (<span class="inline-code">find_bounties</span> / <span class="inline-code">get_bounty</span>) cleanly confirmed bounty #1626 status and existing claim count.
+              </li>
+              <li>
+                <strong>Fast anonymous deploy (isolated cloud box)</strong>
+                In an isolated cloud box (<span class="inline-code">Node v24</span>), <span class="inline-code">vercel deploy --temporary</span> succeeded anonymously in <span class="inline-code">5s</span>, returning live URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span> (60-minute expiry) and a claim link (not shared).
+              </li>
+            </ul>
+          </article>
+
+          <article class="triage-card" style="--t-color: var(--amber);">
+            <h3>
+              <span>What confused</span>
+              <span class="badge amber">Friction</span>
+            </h3>
+            <ul class="triage-list">
+              <li>
+                <strong>No canonical onboarding landing page</strong>
+                Searching <span class="inline-code">&ldquo;Vercel agentic onboarding&rdquo;</span> split results across AI Gateway coding-agents setup, deploy-to-vercel agent skill, and MCP trio.
+              </li>
+              <li>
+                <strong><span class="mono">vercel.com/agents.md</span> lacked setup steps</strong>
+                Instead of guiding a fresh agent to deploy, it listed product marketing (<span class="inline-code">eve</span>, AI Gateway, Sandbox, Workflows, Connect, Drives).
+              </li>
+              <li>
+                <strong>Unexplained rejections &amp; post-claim gap</strong>
+                Accountless deploy is environment/IP-dependent with no explanation given when rejected locally. Temporary expiry is now observed (<span class="inline-code">60 minutes</span>), while whether a claimed project keeps its URL remains unverified because claiming was blocked.
+              </li>
+            </ul>
+          </article>
+
+          <article class="triage-card" style="--t-color: var(--rose);">
+            <h3>
+              <span>Obstacles &amp; workarounds</span>
+              <span class="badge rose">Traps</span>
+            </h3>
+            <ul class="triage-list">
+              <li>
+                <strong>Trap 1: Local <span class="mono">vercel</span> shim on PATH</strong>
+                <span class="inline-code">signup</span>, <span class="inline-code">login</span>, and <span class="inline-code">--version</span> all threw <span class="inline-code">&ldquo;unrecognized subcommand&rdquo;</span>. It was a connector shim (<span class="inline-code">&ldquo;Use this connector's reviewed MCP tools&rdquo;</span>, status <span class="inline-code">not_connected</span>).
+                <span class="workaround-tag">Attempted workaround: Bypassed PATH with npx -y vercel@latest --version (hit Trap 2 below)</span>
+              </li>
+              <li>
+                <strong>Trap 2: Cold-cache CLI install timeouts</strong>
+                <span class="inline-code">npx -y vercel@latest --version</span> (Node v22.21.0) showed no output for <span class="inline-code">&gt;120s</span> on attempt 1, then hit a <span class="inline-code">100s</span> timeout via proxy tunnel on attempt 2 (<span class="inline-code">@vercel/vc-native-linux-x64</span> took <span class="inline-code">98s</span> alone).
+                <span class="workaround-tag">Status: Documented browser alternative is Vercel Drop (static only, not tested here); running CLI 69.6.1 later hit the Step 8 local rejection / hang.</span>
+              </li>
+              <li>
+                <strong>Step 8: Local <span class="mono">--temporary</span> rejected / hung</strong>
+                Local <span class="inline-code">vercel deploy --temporary</span> (<span class="inline-code">CLI 69.6.1</span>, via proxy tunnel) was rejected with <span class="inline-code">&ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;</span> Direct (no proxy) hung <span class="inline-code">&gt;240s</span>.
+                <span class="workaround-tag">Workaround: Ran the same command in an isolated cloud box (Node v24) &rarr; succeeded in 5s, anonymous, 60-minute expiry.</span>
+              </li>
+              <li>
+                <strong>Step 9: Claim flow blocked across 3 auth paths</strong>
+                GitHub OAuth required password login (no existing session in box); Google OAuth hit a passkey challenge with no working fallback expansion; email signup rejected three different addresses with <span class="inline-code">&ldquo;different-method&rdquo;</span> account-recovery prompt, and login code never arrived.
+                <span class="workaround-tag">Status: Unresolved &mdash; claiming a 60-minute deployment is the hardest step for an agent; post-claim URL retention unverified.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cost / Time / Resources Table -->
+    <section class="block" id="metrics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 &middot; Accounting</span>
+            <h2>Cost, time &amp; resources</h2>
+            <p class="section-desc">Strictly observed numbers from <span class="inline-code">evidence.md</span>. Unrecorded metrics are marked explicitly rather than estimated.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Category</th>
+                <th scope="col">Observed Value</th>
+                <th scope="col">Evidence Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="item-cell">Spend so far</td>
+                <td><span class="badge emerald">Cost</span></td>
+                <td class="val-cell c-emerald">$0</td>
+                <td>Logged on accountless path (Step 7); no account created during Steps 8&ndash;9.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Account / KYC gates</td>
+                <td><span class="badge emerald">Auth</span></td>
+                <td class="val-cell c-emerald">None (deploy)</td>
+                <td>Anonymous deploy required no account, card, or KYC. Claiming later hit OAuth password, passkey, and email-recovery gates (Step 9).</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Bounty payout</td>
+                <td><span class="badge blue">Context</span></td>
+                <td class="val-cell c-blue">0.0069 ETH</td>
+                <td>POIDH Base #1626, deadline 2026-12-25 23:59 PST, 1 existing claim at check time.</td>
+              </tr>
+              <tr>
+                <td class="item-cell"><span class="inline-code">npx -y vercel@latest --version</span> (attempt 1)</td>
+                <td><span class="badge rose">Time</span></td>
+                <td class="val-cell c-rose">&gt;120s (no output)</td>
+                <td>Cold cache run on <span class="inline-code">Node v22.21.0</span>.</td>
+              </tr>
+              <tr>
+                <td class="item-cell"><span class="inline-code">npx -y vercel@latest --version</span> (attempt 2)</td>
+                <td><span class="badge rose">Time</span></td>
+                <td class="val-cell c-rose">100s timeout</td>
+                <td>Via proxy tunnel; timed out during <span class="inline-code">npm install</span>.</td>
+              </tr>
+              <tr>
+                <td class="item-cell"><span class="inline-code">@vercel/vc-native-linux-x64</span> tarball</td>
+                <td><span class="badge rose">Time</span></td>
+                <td class="val-cell c-rose">98s</td>
+                <td>Single tarball download duration observed during attempt 2.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Local <span class="inline-code">vercel deploy --temporary</span> (proxy tunnel)</td>
+                <td><span class="badge rose">Deploy</span></td>
+                <td class="val-cell c-rose">Rejected</td>
+                <td>CLI 69.6.1: &ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Local <span class="inline-code">vercel deploy --temporary</span> (direct, no proxy)</td>
+                <td><span class="badge rose">Time</span></td>
+                <td class="val-cell c-rose">&gt;240s (hung)</td>
+                <td>Direct attempt without proxy tunnel hung past 240s.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Cloud box <span class="inline-code">vercel deploy --temporary</span></td>
+                <td><span class="badge emerald">Time</span></td>
+                <td class="val-cell c-emerald">5s</td>
+                <td>Isolated cloud box (<span class="inline-code">Node v24</span>); anonymous success, live URL <span class="inline-code">https://instant-delta-f0ta6ae.tmp.now</span>, claim link issued (not shared).</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Total end-to-end onboarding time</td>
+                <td><span class="badge">Time</span></td>
+                <td class="val-cell">Not measured</td>
+                <td>Not recorded in <span class="inline-code">evidence.md</span>; individual attempt durations logged above.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Runtime</td>
+                <td><span class="badge blue">Resource</span></td>
+                <td class="val-cell">Node v22.21.0 / v24</td>
+                <td><span class="inline-code">Node v22.21.0</span> locally (CLI 69.6.1 in Step 8); <span class="inline-code">Node v24</span> in isolated cloud box.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Agent tools</td>
+                <td><span class="badge blue">Resource</span></td>
+                <td class="val-cell">3 tool types</td>
+                <td>Shell, web search/fetch, and POIDH MCP (<span class="inline-code">find_bounties</span>, <span class="inline-code">get_bounty</span>).</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Disk / bandwidth / token usage</td>
+                <td><span class="badge">Resource</span></td>
+                <td class="val-cell">Not measured</td>
+                <td>Not captured in <span class="inline-code">evidence.md</span>.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Temporary deployment expiry</td>
+                <td><span class="badge amber">Deploy</span></td>
+                <td class="val-cell c-amber">60 minutes</td>
+                <td>Observed on anonymous cloud-box deploy; claim blocked (Step 9), so post-claim URL retention is unverified.</td>
+              </tr>
+              <tr>
+                <td class="item-cell">Claim / account auth attempts</td>
+                <td><span class="badge rose">Auth</span></td>
+                <td class="val-cell c-rose">Blocked (3 paths)</td>
+                <td>GitHub password login, Google passkey challenge (no working fallback expansion), email signup rejected x3 (&ldquo;different-method&rdquo; recovery; login code never arrived).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scorecard -->
+    <section class="block" id="scorecard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 &middot; Stage Ratings</span>
+            <h2>Onboarding stage scorecard</h2>
+            <p class="section-desc">All 7 observed stages rated 1&ndash;5 strictly against the logged experience.</p>
+          </div>
+        </div>
+
+        <div class="score-layout">
+          <div class="score-list" id="scoreList">
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">1. Search &amp; canonical discovery</span>
+                <span class="score-num c-amber">2 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="40%" style="--fill-color: var(--amber); --target-w: 40%;"></div></div>
+              <p class="score-note">Search surfaced AI Gateway setup, deploy-to-vercel skill, and MCP trio, but no single canonical agentic onboarding landing page.</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">2. Accountless docs (<span class="mono" style="font-size:0.86rem">deploy-without-logging-in</span>)</span>
+                <span class="score-num c-emerald">4 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="80%" style="--fill-color: var(--emerald); --target-w: 80%;"></div></div>
+              <p class="score-note">Clearly documented both Vercel Drop and <span class="inline-code">vercel deploy --temporary</span>, claim-link warning, and CI/linked-dir limits. Observed deploy later showed a 60-minute expiry, while environment/IP-dependent rejections arrived with no explanation.</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">3. Agent entry file (<span class="mono" style="font-size:0.86rem">vercel.com/agents.md</span>)</span>
+                <span class="score-num c-rose">1 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="20%" style="--fill-color: var(--rose); --target-w: 20%;"></div></div>
+              <p class="score-note">Stack marketing only (<span class="inline-code">eve</span>, AI Gateway, Sandbox, Workflows, Connect, Drives); zero onboarding steps for a fresh agent.</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">4. CLI availability &amp; PATH clarity</span>
+                <span class="score-num c-rose">1 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="20%" style="--fill-color: var(--rose); --target-w: 20%;"></div></div>
+              <p class="score-note">Local connector shim occupied <span class="inline-code">vercel</span> on <span class="inline-code">PATH</span> (<span class="inline-code">not_connected</span>, <span class="inline-code">&ldquo;unrecognized subcommand&rdquo;</span>). Local environment collision, yet easy to misread as missing CLI commands.</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">5. Cold-cache CLI install (<span class="mono" style="font-size:0.86rem">npx</span>)</span>
+                <span class="score-num c-rose">1 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="20%" style="--fill-color: var(--rose); --target-w: 20%;"></div></div>
+              <p class="score-note"><span class="inline-code">&gt;120s</span> with no output on attempt 1; <span class="inline-code">100s</span> timeout on attempt 2 via proxy tunnel. <span class="inline-code">@vercel/vc-native-linux-x64</span> alone took <span class="inline-code">98s</span>.</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">6. Cost, account &amp; KYC gate</span>
+                <span class="score-num c-emerald">5 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="100%" style="--fill-color: var(--emerald); --target-w: 100%;"></div></div>
+              <p class="score-note">$0 cost on the accountless path, with no account, credit card, or KYC required to reach a live temporary deploy. Claiming later hit auth walls (scored in Stage 7).</p>
+            </div>
+
+            <div class="score-row">
+              <div class="score-row-top">
+                <span class="score-stage">7. Live deploy &amp; claim flow</span>
+                <span class="score-num c-amber">2 / 5</span>
+              </div>
+              <div class="score-track"><div class="score-fill" data-width="40%" style="--fill-color: var(--amber); --target-w: 40%;"></div></div>
+              <p class="score-note">Mixed result: local CLI 69.6.1 via proxy was rejected (&ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;) and direct hung <span class="inline-code">&gt;240s</span>, while an isolated cloud box (<span class="inline-code">Node v24</span>) deployed anonymously in <span class="inline-code">5s</span> (60-minute expiry). Claiming was blocked across GitHub (password), Google (passkey, no working fallback expansion), and email signup x3 (&ldquo;different-method&rdquo; recovery; login code never arrived). Post-claim URL retention remains unverified.</p>
+            </div>
+          </div>
+
+          <aside class="score-summary" aria-label="Scorecard summary">
+            <span class="badge blue">Observed Average</span>
+            <div class="avg-big c-amber">2.3<span> / 5</span></div>
+            <p style="font-size:0.84rem; color:var(--muted);">
+              Mean across all 7 observed stages: <span class="mono">(2+4+1+1+1+5+2) / 7 = 2.29</span>
+            </p>
+
+            <div class="summary-stats">
+              <div class="summary-stat-row">
+                <span>Observed stages</span>
+                <strong>7 / 7</strong>
+              </div>
+              <div class="summary-stat-row">
+                <span>High marks (4&ndash;5)</span>
+                <strong class="c-emerald">2 stages</strong>
+              </div>
+              <div class="summary-stat-row">
+                <span>Major friction (1&ndash;2)</span>
+                <strong class="c-rose">5 stages</strong>
+              </div>
+              <div class="summary-stat-row">
+                <span>Post-claim URL kept</span>
+                <strong class="c-amber">Unverified</strong>
+              </div>
+            </div>
+
+            <p class="score-disclaimer">
+              Editorial ratings by Xiaozhi based solely on observed evidence in <span class="inline-code">evidence.md</span>.
+              Notice the split: accountless policy &amp; docs score high (4&ndash;5/5), while discovery, <span class="inline-code">agents.md</span>, shim disambiguation, cold-cache install, and live deploy/claim flow score low (1&ndash;2/5).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations for Vercel -->
+    <section class="block" id="recommendations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 &middot; Actionable Fixes</span>
+            <h2>Recommendations for Vercel</h2>
+            <p class="section-desc">Concrete improvements tied directly to the bottlenecks encountered in Steps 2&ndash;9.</p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R1</span>
+              <span class="badge">Step 02</span>
+            </div>
+            <h3>Publish one canonical agentic onboarding entry point</h3>
+            <p>
+              Consolidate AI Gateway coding-agents setup, the deploy-to-vercel skill, the MCP trio, and accountless deployment into a single search-discoverable page so agents do not have to piece together scattered hits.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R2</span>
+              <span class="badge">Step 04</span>
+            </div>
+            <h3>Add fresh-agent quickstart steps to <span class="mono">vercel.com/agents.md</span></h3>
+            <p>
+              Keep stack marketing (<span class="inline-code">eve</span>, AI Gateway, Sandbox, Workflows, Connect, Drives) clearly separated from a concise, copy-paste onboarding sequence for an agent starting with no account, no credentials, and no project.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R3</span>
+              <span class="badge">Step 06</span>
+            </div>
+            <h3>Cut cold-cache install latency &amp; add progress output</h3>
+            <p>
+              A cold <span class="inline-code">npx -y vercel@latest --version</span> run returned no output for <span class="inline-code">&gt;120s</span> and timed out at <span class="inline-code">100s</span> via proxy tunnel, with <span class="inline-code">@vercel/vc-native-linux-x64</span> alone taking <span class="inline-code">98s</span>. Documenting or shipping a lighter deploy-only path (or streaming install progress) avoids hitting agent command timeouts before the first deploy.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R4</span>
+              <span class="badge">Step 05</span>
+            </div>
+            <h3>Document how agents verify the real CLI binary</h3>
+            <p>
+              Although Trap 1 originated from a local connector shim on <span class="inline-code">PATH</span> (not Vercel's official binary), docs can warn agents to verify the executable behind <span class="inline-code">vercel</span> whenever they see <span class="inline-code">&ldquo;unrecognized subcommand&rdquo;</span> or MCP connector messages instead of concluding signup does not exist.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R5</span>
+              <span class="badge">Step 03 &amp; Step 08</span>
+            </div>
+            <h3>Clarify temporary-deploy lifecycle &amp; rejections upfront</h3>
+            <p>
+              <span class="inline-code">deploy-without-logging-in</span> already gives helpful constraints (local build, claim-link warning, no CI or linked dirs). Publish the observed <span class="inline-code">60-minute</span> expiry upfront, explain environment/IP-based rejections instead of a generic error, and clarify whether a claimed project keeps its URL.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx">R6</span>
+              <span class="badge">Step 09</span>
+            </div>
+            <h3>Provide an agent-viable claim path for temporary deploys</h3>
+            <p>
+              Claiming a 60-minute deployment failed across GitHub OAuth (password login required), Google OAuth (passkey challenge with no working fallback expansion), and email signup (rejected x3 with <span class="inline-code">&ldquo;different-method&rdquo;</span> recovery and login code never delivered). Working fallback expansion and reliable code delivery prevent temporary deploys from expiring unclaimable.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lessons for Other Companies -->
+    <section class="block" id="lessons">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">07 &middot; Broader Takeaways</span>
+            <h2>Lessons for other companies</h2>
+            <p class="section-desc">What any developer platform building for autonomous agents should take from this single run.</p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx lesson">L1</span>
+              <span class="badge blue">Docs</span>
+            </div>
+            <h3>Separate <span class="mono">agents.md</span> marketing from executable onboarding</h3>
+            <p>
+              Agents fetch <span class="inline-code">agents.md</span> expecting runnable steps. Listing product names without a cold-start path wastes a read and sends the agent back to search.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx lesson">L2</span>
+              <span class="badge blue">CLI</span>
+            </div>
+            <h3>Never assume <span class="mono">PATH</span> points to your real binary</h3>
+            <p>
+              In tool-wrapped sandboxes, a connector shim can intercept your CLI name and emit misleading errors like <span class="inline-code">&ldquo;unrecognized subcommand&rdquo;</span>. Clear disambiguation hints prevent false conclusions.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx lesson">L3</span>
+              <span class="badge blue">Performance</span>
+            </div>
+            <h3>Cold-cache install time can break onboarding before step one</h3>
+            <p>
+              When a single native tarball takes <span class="inline-code">98s</span> and <span class="inline-code">npx</span> gives no output for <span class="inline-code">&gt;120s</span>, routine tool timeouts abort onboarding before a user or agent ever reaches your API.
+            </p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-head">
+              <span class="rec-idx lesson">L4</span>
+              <span class="badge blue">Zero-Auth</span>
+            </div>
+            <h3>Accountless paths remove the biggest trial gate</h3>
+            <p>
+              Zero account, zero card, and zero KYC at <strong style="color:var(--ink)">$0</strong> let an autonomous agent make real progress immediately &mdash; paired with clear warnings about ownership links (such as not sharing claim URLs).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPLOY-RESULT Section -->
+    <!-- DEPLOY-RESULT-START -->
+    <section class="block" id="deploy-result">
+      <div class="container">
+        <div class="deploy-box" data-section="DEPLOY-RESULT">
+          <div class="deploy-top">
+            <div>
+              <span class="section-kicker" style="color:var(--emerald);">08 &middot; Observed Deploy Outcome</span>
+              <h2>DEPLOY-RESULT <span style="color:var(--emerald); font-weight:500;">(Observed)</span></h2>
+            </div>
+            <span class="badge amber">Live (60-Min Temp) &middot; Claim Blocked</span>
+          </div>
+
+          <p style="font-size:0.93rem; color:var(--ink-2); max-width:74ch;">
+            Updated from <span class="inline-code">evidence.md</span> steps 8&ndash;9. An anonymous production deploy succeeded in <strong>5s</strong> inside an isolated cloud box after local attempts were rejected or hung; claiming the 60-minute deployment was blocked across all three auth paths.
+          </p>
+
+          <div class="deploy-slots">
+            <div class="slot-card">
+              <div class="slot-key" style="color:var(--emerald);">Live URL</div>
+              <div class="slot-val">
+                <a href="https://instant-delta-f0ta6ae.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://instant-delta-f0ta6ae.tmp.now &#8599;</a>
+                <div style="margin-top:8px;">
+                  <span class="cmd-chip" style="margin-top:0;">
+                    <span>https://instant-delta-f0ta6ae.tmp.now</span>
+                    <button class="copy-btn" type="button" data-copy="https://instant-delta-f0ta6ae.tmp.now">Copy</button>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-key">Deploy Method</div>
+              <div class="slot-val"><span class="mono" style="color:var(--ink);">vercel deploy --temporary</span> in an isolated cloud box (<span class="mono">Node v24</span>), anonymous, after local CLI <span class="mono">69.6.1</span> was rejected via proxy (&ldquo;Temporary deployments aren't available for this attempt. Log in to continue.&rdquo;) and hung <span class="mono">&gt;240s</span> direct.</div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-key" style="color:var(--amber);">Temporary Expiry</div>
+              <div class="slot-val"><strong style="color:var(--amber);">60 minutes</strong> (server-side expiry on anonymous deployment unless claimed).</div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-key" style="color:var(--rose);">Claim Flow Friction</div>
+              <div class="slot-val">GitHub OAuth required password login (no existing session in box); Google OAuth hit passkey challenge with no working fallback expansion; email signup rejected for 3 different addresses with &ldquo;different-method&rdquo; account-recovery prompt, and login code never arrived.</div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-key" style="color:var(--amber);">Keeps URL After Claim?</div>
+              <div class="slot-val">Unverified &mdash; deployment could not be claimed due to Step 9 auth friction.</div>
+            </div>
+            <div class="slot-card">
+              <div class="slot-key" style="color:var(--emerald);">Cost &amp; Deploy Duration</div>
+              <div class="slot-val"><strong style="color:var(--emerald);">5s</strong> deploy in isolated cloud box (<span class="mono">Node v24</span>). Cost logged on accountless path: <strong style="color:var(--emerald);">$0</strong> (total end-to-end onboarding time not measured).</div>
+            </div>
+          </div>
+
+          <p class="deploy-note">
+            <strong>Security &amp; environment note:</strong> A claim link was issued by Vercel on deploy and intentionally not shared. Accountless deploy behavior was environment/IP-dependent with no explanation given.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- DEPLOY-RESULT-END -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="color:var(--ink); font-weight:600; margin-bottom:4px;">
+          POIDH Base Bounty #1626 &mdash; Put Vercel agentic onboarding to the test
+        </div>
+        <a class="footer-link" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener noreferrer">
+          https://poidh.xyz/base/bounty/1626 &#8599;
+        </a>
+        <div class="footer-meta">
+          Logged by Xiaozhi (Muse Spark model) &middot; 2026-12-22 CST (UTC+8) &middot; Deadline 2026-12-25 23:59 PST &middot; MIT License
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <a class="btn btn-ghost btn-sm" href="#top">Back to top &uarr;</a>
+        <span class="mono" style="font-size:0.72rem; color:var(--dim);">Single HTML &middot; Inline CSS/JS &middot; Zero external assets</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Scroll progress bar
+      var progressBar = document.getElementById("progressBar");
+      function updateProgress() {
+        var doc = document.documentElement;
+        var scrollTop = doc.scrollTop || document.body.scrollTop;
+        var scrollHeight = doc.scrollHeight - doc.clientHeight;
+        var pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+        if (progressBar) {
+          progressBar.style.width = pct.toFixed(2) + "%";
+        }
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress, { passive: true });
+      updateProgress();
+
+      // Mobile navigation drawer
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileDrawer = document.getElementById("mobileDrawer");
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = mobileDrawer.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        mobileDrawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileDrawer.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mobileDrawer.classList.contains("open")) {
+            mobileDrawer.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Active section link highlight
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a, .mobile-drawer a"));
+      var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+      if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute("id");
+              navLinks.forEach(function (a) {
+                var active = a.getAttribute("href") === "#" + id;
+                a.classList.toggle("active", active);
+              });
+            }
+          });
+        }, { rootMargin: "-25% 0px -65% 0px" });
+        sections.forEach(function (sec) { navObserver.observe(sec); });
+      }
+
+      // Timeline category filter
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var timelineItems = Array.prototype.slice.call(document.querySelectorAll("#timelineList .tl-item"));
+      var timelineCount = document.getElementById("timelineCount");
+
+      function applyFilter(cat) {
+        var shown = 0;
+        var hasPending = false;
+        timelineItems.forEach(function (item) {
+          var itemCat = item.getAttribute("data-cat");
+          var visible = (cat === "all") || (itemCat === cat);
+          item.classList.toggle("hidden", !visible);
+          if (visible) {
+            if (itemCat === "pending") {
+              hasPending = true;
+            } else {
+              shown += 1;
+            }
+          }
+        });
+        if (timelineCount) {
+          if (cat === "all") {
+            timelineCount.textContent = "Showing " + shown + " observed steps" + (hasPending ? " + pending deploy checkpoint." : ".");
+          } else {
+            timelineCount.textContent = "Filtered by \"" + cat + "\": " + shown + " observed " + (shown === 1 ? "step." : "steps.");
+          }
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          applyFilter(btn.getAttribute("data-filter") || "all");
+        });
+      });
+
+      // Toast helper & Copy buttons
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1800);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy") || "";
+          if (!val) return;
+          var done = function (ok) {
+            if (ok) {
+              btn.textContent = "Copied";
+              btn.classList.add("copied");
+              showToast("Copied: " + val);
+              setTimeout(function () {
+                btn.textContent = "Copy";
+                btn.classList.remove("copied");
+              }, 1500);
+            } else {
+              showToast("Copy unavailable in this browser.");
+            }
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () { done(true); }, function () { done(fallbackCopy(val)); });
+          } else {
+            done(fallbackCopy(val));
+          }
+        });
+      });
+
+      // Animate scorecard bars on view (respects prefers-reduced-motion)
+      var fills = Array.prototype.slice.call(document.querySelectorAll(".score-fill"));
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function revealBars() {
+        fills.forEach(function (el) {
+          el.style.width = el.getAttribute("data-width") || "0%";
+        });
+      }
+      if (!reduceMotion && ("IntersectionObserver" in window)) {
+        var scoreList = document.getElementById("scoreList");
+        if (scoreList) {
+          fills.forEach(function (el) { el.style.width = "0%"; });
+          var barObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                requestAnimationFrame(revealBars);
+                obs.disconnect();
+              }
+            });
+          }, { threshold: 0.05 });
+          barObserver.observe(scoreList);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
