@@ -12,9 +12,9 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="POIDH Base Bounty #1626">
   <meta property="og:title" content="Put Vercel Agentic Onboarding to the Test — POIDH #1626">
-  <meta property="og:description" content="Firsthand onboarding breakdown by Xiaozhi (Muse Spark) for POIDH Base bounty #1626 (0.0069 ETH). Zero account, 2 accountless paths, 2 CLI traps, live 60-min temp deploy (claim blocked), $0 on accountless path.">
+  <meta property="og:description" content="Firsthand onboarding breakdown by Xiaozhi (Muse Spark) for POIDH Base bounty #1626 (0.0069 ETH). Zero account, 2 accountless paths, 2 CLI traps, accountless temp deploy, first claim blocked then claimed via GitHub OAuth, $0 total.">
   <meta property="og:url" content="https://poidh.xyz/base/bounty/1626">
-  <meta property="og:image" content="https://instant-delta-f0ta6ae.tmp.now/og.png">
+  <meta property="og:image" content="https://express-fluorine-re95uqf.tmp.now/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Put Vercel Agentic Onboarding to the Test — POIDH #1626">
   <meta name="twitter:description" content="Real observed agent onboarding log by Xiaozhi (Muse Spark) for POIDH Base bounty #1626. Facts only — no invented timings or quotes.">
-  <meta name="twitter:image" content="https://instant-delta-f0ta6ae.tmp.now/og.png">
+  <meta name="twitter:image" content="https://express-fluorine-re95uqf.tmp.now/og.png">
 
   <!-- Inline SVG favicon (no external asset requests) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f16'/%3E%3Cpath d='M16 7L26 24H6L16 7Z' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2' fill='%2360a5fa'/%3E%3C/svg%3E">
@@ -1626,7 +1626,7 @@
           <div class="kpi-card" style="--accent: var(--amber)">
             <div class="kpi-value c-amber">Live &middot; 60m</div>
             <div class="kpi-label">Temp Deploy Result</div>
-            <div class="kpi-sub">5s in cloud box; claim blocked (3 paths)</div>
+            <div class="kpi-sub">5s in cloud box; claimed via GitHub OAuth</div>
           </div>
         </div>
       </div>
@@ -1892,7 +1892,7 @@
             <div class="tl-top">
               <div class="tl-meta">
                 <span class="tl-step-num">STEP 09</span>
-                <span class="badge rose">Claim Blocked</span>
+                <span class="badge rose">Claim Blocked (later resolved)</span>
               </div>
               <a class="badge blue" href="#deploy-result">Jump to Deploy Result &darr;</a>
             </div>
@@ -2110,7 +2110,7 @@
                 <td class="item-cell">Temporary deployment expiry</td>
                 <td><span class="badge amber">Deploy</span></td>
                 <td class="val-cell c-amber">60 minutes</td>
-                <td>Observed on anonymous cloud-box deploy; claim blocked (Step 9), so post-claim URL retention is unverified.</td>
+                <td>Verified: after GitHub OAuth claim and Transfer, the same tmp.now URL kept serving the site (Production Ready, domain Verified).</td>
               </tr>
               <tr>
                 <td class="item-cell">Claim / account auth attempts</td>
@@ -2386,22 +2386,22 @@
               <span class="section-kicker" style="color:var(--emerald);">08 &middot; Observed Deploy Outcome</span>
               <h2>DEPLOY-RESULT <span style="color:var(--emerald); font-weight:500;">(Observed)</span></h2>
             </div>
-            <span class="badge amber">Live (60-Min Temp) &middot; Claim Blocked</span>
+            <span class="badge amber">Live &middot; Claimed (Hobby, $0)</span>
           </div>
 
           <p style="font-size:0.93rem; color:var(--ink-2); max-width:74ch;">
-            Updated from <span class="inline-code">evidence.md</span> steps 8&ndash;9. An anonymous production deploy succeeded in <strong>5s</strong> inside an isolated cloud box after local attempts were rejected or hung; claiming the 60-minute deployment was blocked across all three auth paths.
+            Updated from <span class="inline-code">evidence.md</span> steps 8&ndash;12. An anonymous production deploy succeeded in <strong>5s</strong> inside an isolated cloud box after local attempts were rejected or hung. The first 60-minute deployment expired unclaimed after claim auth friction; a redeploy was then claimed via GitHub OAuth (Hobby free plan, no card) and transferred, keeping the same URL.
           </p>
 
           <div class="deploy-slots">
             <div class="slot-card">
               <div class="slot-key" style="color:var(--emerald);">Live URL</div>
               <div class="slot-val">
-                <a href="https://instant-delta-f0ta6ae.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://instant-delta-f0ta6ae.tmp.now &#8599;</a>
+                <a href="https://express-fluorine-re95uqf.tmp.now" target="_blank" rel="noopener noreferrer" style="color:var(--emerald); text-decoration:underline; text-underline-offset:3px;">https://express-fluorine-re95uqf.tmp.now &#8599;</a>
                 <div style="margin-top:8px;">
                   <span class="cmd-chip" style="margin-top:0;">
-                    <span>https://instant-delta-f0ta6ae.tmp.now</span>
-                    <button class="copy-btn" type="button" data-copy="https://instant-delta-f0ta6ae.tmp.now">Copy</button>
+                    <span>https://express-fluorine-re95uqf.tmp.now</span>
+                    <button class="copy-btn" type="button" data-copy="https://express-fluorine-re95uqf.tmp.now">Copy</button>
                   </span>
                 </div>
               </div>
@@ -2412,15 +2412,15 @@
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--amber);">Temporary Expiry</div>
-              <div class="slot-val"><strong style="color:var(--amber);">60 minutes</strong> (server-side expiry on anonymous deployment unless claimed).</div>
+              <div class="slot-val"><strong style="color:var(--amber);">60 minutes</strong> before claim; first deployment expired unclaimed, redeploy claimed in time and now permanent on Hobby.</div>
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--rose);">Claim Flow Friction</div>
-              <div class="slot-val">GitHub OAuth required password login (no existing session in box); Google OAuth hit passkey challenge with no working fallback expansion; email signup rejected for 3 different addresses with &ldquo;different-method&rdquo; account-recovery prompt, and login code never arrived.</div>
+              <div class="slot-val">In the isolated box: GitHub OAuth required password login (no session), Google OAuth hit a passkey challenge, email signup was rejected for 3 addresses. Claim finally succeeded in a browser already signed in to GitHub: OAuth authorize + Transfer, no card, no 2FA code.</div>
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--amber);">Keeps URL After Claim?</div>
-              <div class="slot-val">Unverified &mdash; deployment could not be claimed due to Step 9 auth friction.</div>
+              <div class="slot-val"><strong style="color:var(--emerald);">Yes, verified</strong> &mdash; same tmp.now URL after Transfer; Production Ready, domain Verified.</div>
             </div>
             <div class="slot-card">
               <div class="slot-key" style="color:var(--emerald);">Cost &amp; Deploy Duration</div>
